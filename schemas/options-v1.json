@@ -1,0 +1,113 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "base_currency": {
+      "pattern": "^[A-Z]{3}$",
+      "title": "Base Currency",
+      "type": "string"
+    },
+    "initial_cash": {
+      "maxProperties": 20,
+      "minProperties": 1,
+      "patternProperties": {
+        "^[A-Z]{3}$": {
+          "ge": 0,
+          "type": "string"
+        }
+      },
+      "title": "Initial Cash",
+      "type": "object"
+    },
+    "cash_decimal_places": {
+      "maxProperties": 20,
+      "minProperties": 1,
+      "patternProperties": {
+        "^[A-Z]{3}$": {
+          "type": "integer"
+        }
+      },
+      "title": "Cash Decimal Places",
+      "type": "object"
+    },
+    "fee_bps": {
+      "ge": 0,
+      "le": 100,
+      "title": "Fee Bps",
+      "type": "string"
+    },
+    "spread_bps": {
+      "ge": 0,
+      "le": 100,
+      "title": "Spread Bps",
+      "type": "string"
+    },
+    "slippage_bps": {
+      "ge": 0,
+      "le": 100,
+      "title": "Slippage Bps",
+      "type": "string"
+    },
+    "max_volume_participation": {
+      "default": "0.1",
+      "ge": 0,
+      "gt": 0,
+      "le": 1,
+      "title": "Max Volume Participation",
+      "type": "string"
+    },
+    "max_gross_leverage": {
+      "default": "1",
+      "gt": 0,
+      "le": 5,
+      "title": "Max Gross Leverage",
+      "type": "string"
+    },
+    "max_mark_age_seconds": {
+      "default": 604800,
+      "maximum": 2678400,
+      "minimum": 0,
+      "title": "Max Mark Age Seconds",
+      "type": "integer"
+    },
+    "latency_seconds": {
+      "default": 0,
+      "maximum": 604800,
+      "minimum": 0,
+      "title": "Latency Seconds",
+      "type": "integer"
+    },
+    "allow_short": {
+      "default": false,
+      "title": "Allow Short",
+      "type": "boolean"
+    },
+    "allow_margin": {
+      "default": false,
+      "title": "Allow Margin",
+      "type": "boolean"
+    },
+    "risk_source_ids": {
+      "items": {
+        "maxLength": 120,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+        "type": "string"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Risk Source Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "base_currency",
+    "initial_cash",
+    "cash_decimal_places",
+    "fee_bps",
+    "spread_bps",
+    "slippage_bps",
+    "risk_source_ids"
+  ],
+  "title": "Options",
+  "type": "object"
+}

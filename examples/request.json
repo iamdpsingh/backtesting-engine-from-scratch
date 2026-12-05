@@ -1,0 +1,126 @@
+{
+  "schema_version": "fintech-request-v1",
+  "dataset_id": "original-synthetic-software-fixture-v1",
+  "as_of": "2026-12-01T12:00:00Z",
+  "knowledge_mode": "SYSTEM_KNOWN",
+  "records": [
+    {
+      "source_id": "synthetic-1",
+      "published_at": "2026-01-01T10:00:00Z",
+      "captured_at": "2026-01-01T10:00:00Z",
+      "rights": "synthetic",
+      "archived_publication_proven": false,
+      "payload_sha256": "0bf07ef9a1c79f2e2c844ce1419f9823ec7bbe2b48c8596ae96b764ee286dc49",
+      "payload": {
+        "event_id": "event-1",
+        "sequence": 1,
+        "kind": "risk",
+        "at": "2026-01-01T10:00:00Z",
+        "state": "ready",
+        "valid_until": "2026-01-10T23:59:59Z"
+      }
+    },
+    {
+      "source_id": "synthetic-2",
+      "published_at": "2026-01-01T12:00:00Z",
+      "captured_at": "2026-01-01T12:00:00Z",
+      "rights": "synthetic",
+      "archived_publication_proven": false,
+      "payload_sha256": "6e9ed42899ee414869cfa06c2aee07aa29c897a73c7033f158dfe6af35a72748",
+      "payload": {
+        "event_id": "event-2",
+        "sequence": 2,
+        "kind": "bar",
+        "at": "2026-01-01T12:00:00Z",
+        "instrument": "SYNTHETIC",
+        "currency": "USD",
+        "period_start": "2026-01-01T11:00:00Z",
+        "open": "100",
+        "high": "100",
+        "low": "100",
+        "close": "100",
+        "volume": "100",
+        "tick_size": "0.01",
+        "lot_size": "1"
+      }
+    },
+    {
+      "source_id": "synthetic-3",
+      "published_at": "2026-01-01T12:01:00Z",
+      "captured_at": "2026-01-01T12:01:00Z",
+      "rights": "synthetic",
+      "archived_publication_proven": false,
+      "payload_sha256": "9d9a3e0d0d954c9cc57753366c3658dafd4ce60dd887a8b26cd82bb88444918e",
+      "payload": {
+        "event_id": "event-3",
+        "sequence": 3,
+        "kind": "order",
+        "at": "2026-01-01T12:01:00Z",
+        "order_id": "buy-1",
+        "instrument": "SYNTHETIC",
+        "side": "buy",
+        "quantity": "2",
+        "order_type": "market"
+      }
+    },
+    {
+      "source_id": "synthetic-4",
+      "published_at": "2026-01-02T12:00:00Z",
+      "captured_at": "2026-01-02T12:00:00Z",
+      "rights": "synthetic",
+      "archived_publication_proven": false,
+      "payload_sha256": "ccb159a7d3623cd7929d059298ae385bafc18f069223bcf134467add13fe7720",
+      "payload": {
+        "event_id": "event-4",
+        "sequence": 4,
+        "kind": "bar",
+        "at": "2026-01-02T12:00:00Z",
+        "instrument": "SYNTHETIC",
+        "currency": "USD",
+        "period_start": "2026-01-02T11:00:00Z",
+        "open": "105",
+        "high": "110",
+        "low": "105",
+        "close": "110",
+        "volume": "100",
+        "tick_size": "0.01",
+        "lot_size": "1"
+      }
+    },
+    {
+      "source_id": "synthetic-5",
+      "published_at": "2026-01-03T12:00:00Z",
+      "captured_at": "2026-01-03T12:00:00Z",
+      "rights": "synthetic",
+      "archived_publication_proven": false,
+      "payload_sha256": "91be714caec38e92c0cf88760576e01a0dc595ddc8807b802c1d63d2e4f64c3c",
+      "payload": {
+        "event_id": "event-5",
+        "sequence": 5,
+        "kind": "dividend",
+        "at": "2026-01-03T12:00:00Z",
+        "instrument": "SYNTHETIC",
+        "currency": "USD",
+        "amount_per_share": "0.50",
+        "record_at": "2026-01-02T13:00:00Z"
+      }
+    }
+  ],
+  "options": {
+    "base_currency": "USD",
+    "initial_cash": {
+      "USD": "1000.00"
+    },
+    "cash_decimal_places": {
+      "USD": 2
+    },
+    "fee_bps": "10",
+    "spread_bps": "0",
+    "slippage_bps": "0",
+    "max_volume_participation": "0.1",
+    "max_gross_leverage": "1",
+    "risk_source_ids": [
+      "synthetic-1"
+    ]
+  }
+}

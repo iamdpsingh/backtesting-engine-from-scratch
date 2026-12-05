@@ -1,10 +1,10 @@
 # Standalone product roadmap
 
-All runtime milestones are NOT STARTED. Documentation/publication is a separate setup milestone.
+Offline domain/core runtime milestones are implemented and independently tested. Full product qualification remains IN_PROGRESS; see FINTECH_ACCEPTANCE.md.
 
-- [ ] Bound the first implementation task and inspect relevant source/contracts/examples/tests.
-- [ ] Implement the first independent domain workflow and independent expected-value/failure/temporal/permission tests.
-- [ ] Deliver versioned library/CLI or service boundaries, a usable research report/interface, locked environments and repeatable offline CI/package checks.
+- [x] Bound the first implementation task and inspect relevant source/contracts/examples/tests.
+- [x] Implement the first independent domain workflow and independent expected-value/failure/temporal/permission tests.
+- [x] Deliver versioned library/CLI or service boundaries, a usable research report/interface, locked environments and repeatable offline CI/package checks.
 - [ ] Complete the full project-specific domain scope and empirical/model qualification with predeclared protocols, baselines, all trials and limitations.
 - [ ] Qualify real authorized data/provider integrations with source rights, immutable capture/revisions, freshness/coverage and replay fixtures.
 - [ ] Verify operational budgets, observability, private-state handling, backup/restore, incident response and rollback in the selected deployment.

@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+[project]
+name = "backtesting-engine-from-scratch"
+version = "0.1.0"
+description = "Independent fintech research product: Backtesting Engine from Scratch"
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Dhruv Pratap Singh"}]
+dependencies = ["pydantic>=2.12,<3"]
+[project.urls]
+Repository = "https://github.com/iamdpsingh/backtesting-engine-from-scratch"
+Context = "https://github.com/iamdpsingh/financial-platform-context"
+LinkedIn = "https://in.linkedin.com/in/dhruvpratapsingh30"
+Portfolio = "https://iamdpsingh.vercel.app/"
+[project.scripts]
+backtesting-engine-from-scratch-workspace = "backtesting_engine_from_scratch.workspace:main"
+backtesting-engine-from-scratch = "backtesting_engine_from_scratch.boundary:main"
+[dependency-groups]
+dev = ["pytest>=8.3,<10", "pytest-cov>=6,<8", "ruff>=0.11,<1", "hatchling>=1.27,<2", "jsonschema>=4.23,<5", "pip-audit>=2.9,<3"]
+[tool.hatch.build.targets.wheel]
+packages = ["src/backtesting_engine_from_scratch"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

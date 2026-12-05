@@ -1,6 +1,6 @@
 # Proposed contracts - Backtesting Engine from Scratch
 
-Status: DRAFT, no executable SDK/API/schema adopted yet. Runtime implementation is NOT STARTED.
+Status: full product contract direction retained; the supported local v1 subset is adopted and documented in RUNTIME.md. Unsupported planned capabilities remain tracked gaps.
 
 Inputs: Immutable point-in-time price/corporate-action/event tapes; historical universe and calendar snapshots; versioned strategy specifications; initial cash/positions; fees, spread, slippage, fill/latency and financing conventions; clock/seed and source-rights manifest.
 
