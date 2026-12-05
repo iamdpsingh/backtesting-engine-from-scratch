@@ -23,7 +23,9 @@
   "first_task": "Implement a deterministic event queue and one-instrument exact-decimal ledger with an independent reference oracle and temporal/order/fee/cancel tests.",
   "remote_url": "https://github.com/iamdpsingh/backtesting-engine-from-scratch",
   "local_path": "/Volumes/Work/Data Engineer Projects/YANTRIKA/backtesting-engine-from-scratch",
-  "implementation_status": "NOT_STARTED",
+  "implementation_status": "IN_PROGRESS",
   "integration_status": "PLANNED",
-  "plan": "docs/planning/standalone-quant-projects.md#qsp-01"
+  "plan": "docs/planning/standalone-quant-projects.md#qsp-01",
+  "component_id": 92,
+  "runtime_milestone": "OFFLINE_DOMAIN_AND_WORKSPACE"
 }

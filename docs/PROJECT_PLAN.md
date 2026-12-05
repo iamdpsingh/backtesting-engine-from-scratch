@@ -1,6 +1,6 @@
 # QSP-01 - Backtesting Engine from Scratch
 
-Status: CONFIRMED project direction, 2026-12-05. Implementation: NOT STARTED. Detailed algorithms, deployment and interfaces below are requirements/proposals to adopt through authorized implementation, not evidence that they exist.
+Status: CONFIRMED project direction, 2026-12-05. Implementation: IN_PROGRESS; see RUNTIME.md and FINTECH_ACCEPTANCE.md for the adopted scope. Detailed algorithms, deployment and interfaces below are requirements/proposals to adopt through authorized implementation, not evidence that they exist.
 
 ## Purpose and full standalone behavior
 

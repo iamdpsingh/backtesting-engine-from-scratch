@@ -1,0 +1,9 @@
+{
+  "status": "FAIL",
+  "errors": [
+    "docs/RUNTIME.md: whitespace/newline",
+    ".venv/lib/python3.12/site-packages/cyclonedx/contrib/README.md: whitespace/newline",
+    ".venv/lib/python3.12/site-packages/cyclonedx/schema/_res/README.md: broken local link ../../../tools/schema-downloader.py",
+    ".venv/lib/python3.12/site-packages/pyparsing/ai/best_practices.md: whitespace/newline"
+  ]
+}
