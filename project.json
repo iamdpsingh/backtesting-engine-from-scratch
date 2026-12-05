@@ -1,0 +1,29 @@
+{
+  "id": "QSP-01",
+  "repository_name": "backtesting-engine-from-scratch",
+  "name": "Backtesting Engine from Scratch",
+  "related_component_ids": [
+    47,
+    61,
+    49,
+    51,
+    50
+  ],
+  "purpose": "Build an independently usable deterministic event-driven simulation engine with its core execution and accounting logic implemented from scratch.",
+  "inputs": "Immutable point-in-time price/corporate-action/event tapes; historical universe and calendar snapshots; versioned strategy specifications; initial cash/positions; fees, spread, slippage, fill/latency and financing conventions; clock/seed and source-rights manifest.",
+  "outputs": "Replayable event/order/fill/cash/position traces, reconciled exact-decimal ledgers, strategy/benchmark equity curves, drawdown/turnover/cost metrics, assumption/coverage warnings and reproducible run artifacts.",
+  "core": "Own the event queue/clock, order lifecycle, explicit fill model, portfolio ledger, costs/actions and deterministic replay. Do not wrap Backtrader, Zipline, vectorbt or another engine and label it from scratch. General-purpose parsing/storage/scientific/test libraries may be reused with attribution; core simulation and accounting remain project-owned.",
+  "failure": "Future observations, same-bar causal violations, duplicate/conflicting events or fills, unpriced/delisted holdings, missing calendar/action mappings, stale risk state, invalid ticks/lots/FX and interrupted replay must reject or produce explicit unavailable/partial states. Research execution is simulation only.",
+  "acceptance": [
+    "Independently calculate a small multi-fill cash/position/fee ledger; enforce conservation after partial fills, cancels, splits, dividends, shorts and multi-currency conversions under declared rules.",
+    "Replay one immutable tape twice and across a checkpoint/restart; event and ledger hashes match and no fill/cash effect posts twice.",
+    "A feature using future data, an order filled before its admitted decision time and a survivorship-biased historical universe fail explicit gates.",
+    "Compare a held-out strategy with simple baselines using causal splits, realistic costs and all trial records; passing mechanics does not certify alpha."
+  ],
+  "first_task": "Implement a deterministic event queue and one-instrument exact-decimal ledger with an independent reference oracle and temporal/order/fee/cancel tests.",
+  "remote_url": "https://github.com/iamdpsingh/backtesting-engine-from-scratch",
+  "local_path": "/Volumes/Work/Data Engineer Projects/YANTRIKA/backtesting-engine-from-scratch",
+  "implementation_status": "NOT_STARTED",
+  "integration_status": "PLANNED",
+  "plan": "docs/planning/standalone-quant-projects.md#qsp-01"
+}
