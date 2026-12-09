@@ -28,6 +28,8 @@ uv run --locked backtesting-engine-from-scratch run --file examples/request.json
 uv build --no-build-isolation
 ```
 
-Next task: Exchange calendars, financing/borrow, delisting and historical-universe qualification; durable mid-tape checkpoints; broader order types and licensed provider integration.
+Next task: Exchange calendars, financing/borrow, delisting and historical-universe qualification; independently qualify the checkpoint workflow on broader tapes; broader order types and licensed provider integration.
 
 No live orders or production deployment are authorized. Do not mark full completion while these gates remain open.
+
+[Signed restart checkpoints](CHECKPOINTS.md) are available for the local replay engine.

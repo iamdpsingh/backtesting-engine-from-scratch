@@ -49,3 +49,7 @@ Deterministic event-tape simulation; exact-decimal cash, position, fee, dividend
 ## Durable private runs
 
 Formal platform component **92**; alias QSP-01. [Workspace guide](docs/WORKSPACE.md) covers private run history, actor-bound idempotency, integrity verification, retention/purge and signed backup/restore. [Current acceptance and remaining work](docs/FINTECH_ACCEPTANCE.md) distinguishes passing local checks from full-product qualification.
+
+## Resume immutable replays
+
+[Save a signed checkpoint and resume in a new process](docs/CHECKPOINTS.md).

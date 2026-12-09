@@ -163,6 +163,10 @@ def payload_schema():
 
 
 def analyze(records, raw_options, as_of, *, knowledge_mode="SYSTEM_KNOWN"):
+    return _replay(records, raw_options, as_of, knowledge_mode=knowledge_mode)
+
+
+def _replay(records, raw_options, as_of, *, knowledge_mode, resume=None, stop_after=None):
     options = Options.model_validate(raw_options)
     if (
         len(records) > 2000
@@ -171,30 +175,86 @@ def analyze(records, raw_options, as_of, *, knowledge_mode="SYSTEM_KNOWN"):
         > 50000
     ):
         raise ValueError("Event tape work budget exceeded")
-    cash = dict(options.initial_cash)
-    positions = {}
-    averages = {}
-    marks = {}
-    fx = {options.base_currency: (Decimal(1), None)}
-    orders = {}
-    fills = []
-    receipts = {}
-    trace = []
-    duplicates = []
-    position_history = []
-    last_sequence = 0
-    last_at = None
-    risk = None
-    halted = False
-    external_flows = Decimal(0)
-    initial_nav = None
-    previous_nav = None
-    index = Decimal(1)
-    peak = Decimal(1)
-    worst = Decimal(0)
-    fees_by_currency = {}
-    realized_by_currency = {}
-    income_by_currency = {}
+    if resume is None:
+        cash = dict(options.initial_cash)
+        positions = {}
+        averages = {}
+        marks = {}
+        fx = {options.base_currency: (Decimal(1), None)}
+        orders = {}
+        fills = []
+        receipts = {}
+        trace = []
+        duplicates = []
+        position_history = []
+        last_sequence = 0
+        last_at = None
+        risk = None
+        halted = False
+        external_flows = Decimal(0)
+        initial_nav = None
+        previous_nav = None
+        index = Decimal(1)
+        peak = Decimal(1)
+        worst = Decimal(0)
+        fees_by_currency = {}
+        realized_by_currency = {}
+        income_by_currency = {}
+        offset = 0
+    else:
+        offset, ledger = resume
+        cash = ledger["cash"]
+        positions = ledger["positions"]
+        averages = ledger["averages"]
+        marks = ledger["marks"]
+        fx = ledger["fx"]
+        orders = ledger["orders"]
+        fills = ledger["fills"]
+        receipts = ledger["receipts"]
+        trace = ledger["trace"]
+        duplicates = ledger["duplicates"]
+        position_history = ledger["position_history"]
+        last_sequence = ledger["last_sequence"]
+        last_at = ledger["last_at"]
+        risk = ledger["risk"]
+        halted = ledger["halted"]
+        external_flows = ledger["external_flows"]
+        initial_nav = ledger["initial_nav"]
+        previous_nav = ledger["previous_nav"]
+        index = ledger["index"]
+        peak = ledger["peak"]
+        worst = ledger["worst"]
+        fees_by_currency = ledger["fees_by_currency"]
+        realized_by_currency = ledger["realized_by_currency"]
+        income_by_currency = ledger["income_by_currency"]
+
+    def saved():
+        return {
+            "cash": cash,
+            "positions": positions,
+            "averages": averages,
+            "marks": marks,
+            "fx": fx,
+            "orders": orders,
+            "fills": fills,
+            "receipts": receipts,
+            "trace": trace,
+            "duplicates": duplicates,
+            "position_history": position_history,
+            "last_sequence": last_sequence,
+            "last_at": last_at,
+            "risk": risk,
+            "halted": halted,
+            "external_flows": external_flows,
+            "initial_nav": initial_nav,
+            "previous_nav": previous_nav,
+            "index": index,
+            "peak": peak,
+            "worst": worst,
+            "fees_by_currency": fees_by_currency,
+            "realized_by_currency": realized_by_currency,
+            "income_by_currency": income_by_currency,
+        }
 
     def quantize(value, currency):
         if currency not in options.cash_decimal_places:
@@ -292,13 +352,15 @@ def analyze(records, raw_options, as_of, *, knowledge_mode="SYSTEM_KNOWN"):
             }
         )
 
-    for source in records:
+    for number, source in enumerate(records[offset:], offset + 1):
         event = ADAPTER.validate_python(source.payload)
         fingerprint = digest(source.payload)
         if event.event_id in receipts:
             if receipts[event.event_id] != fingerprint:
                 raise ValueError("Conflicting repeated event ID")
             duplicates.append(event.event_id)
+            if number == stop_after:
+                return saved()
             continue
         if event.sequence != last_sequence + 1 or last_at is not None and event.at < last_at:
             raise ValueError("New event tape requires contiguous sequence and causal timestamps")
@@ -591,6 +653,8 @@ def analyze(records, raw_options, as_of, *, knowledge_mode="SYSTEM_KNOWN"):
         for asset, qty in positions.items():
             position_history.append((event.at, asset, qty))
         snapshot(event.at, event.event_id, flow)
+        if number == stop_after:
+            return saved()
     if initial_nav is None:
         raise ValueError("No complete starting valuation")
     final = nav(last_at)
