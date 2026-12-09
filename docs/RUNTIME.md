@@ -12,6 +12,8 @@ Request/policy/result schemas are `fintech-request-v1`, `fintech-policy-v1`, `fi
 
 ## Required next scope
 
-Exchange calendars, financing/borrow, delisting and historical-universe qualification; durable mid-tape checkpoints; broader order types and licensed provider integration.
+Exchange calendars, financing/borrow, delisting and historical-universe qualification; independently qualify the checkpoint workflow on broader tapes; broader order types and licensed provider integration.
 
 The full project plan is not reduced to this release. No external licensed/live data, strategy profitability, live execution, production service or complete model/domain coverage is claimed. Related platform IDs are reuse opportunities until actual typed producer/consumer fixtures and source pins are verified.
+
+[Signed restart checkpoints](CHECKPOINTS.md) are available for the local replay engine.
